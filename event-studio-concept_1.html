@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Tuscan Birthday Table — Creative Treatment</title>
+<style>
+:root{
+  /* --- Core surfaces --- */
+  --cream:#f4f1e4;
+  --white-warm:#fbf9f0;
+  --paper:#fffdf6;
+
+  /* --- Blue (Mediterranean ceramic) --- */
+  --blue:#28607f;
+  --blue-deep:#164559;
+  --blue-light:#4f8fae;
+  --blue-mist:#dce9ee;
+
+  /* --- Green (garden / olive) --- */
+  --green:#4f7a41;
+  --green-dark:#33502c;
+  --green-light:#7ba05f;
+  --green-mist:#e4ecdb;
+
+  /* --- Yellow (lemon) --- */
+  --yellow:#e6b73a;
+  --yellow-deep:#c8991d;
+  --yellow-mist:#f7ecc9;
+
+  /* --- Warm accent (used sparingly) --- */
+  --terracotta:#b5613f;
+
+  /* --- Ink --- */
+  --ink:#1e2620;
+  --ink-soft:#4e5850;
+  --line:#dcd6c1;
+
+  --shadow:0 10px 30px rgba(30,38,32,.09);
+  --radius:2px;
+  --serif:'Noto Serif','Vazirmatn','Iranian Sans',Georgia,serif;
+  --sans:'Vazirmatn','Iranian Sans',Tahoma,sans-serif;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:var(--sans);
+  line-height:1.85;
+  font-size:17px;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--yellow);color:var(--ink);}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+
+/* ---------- Typography ---------- */
+h1,h2,h3,h4{
+  font-family:var(--serif);
+  font-weight:700;
+  color:var(--ink);
+  margin:0 0 .4em;
+  letter-spacing:-0.01em;
+}
+p{margin:0 0 1em;color:var(--ink-soft);}
+a{color:var(--blue);}
+.eyebrow{
+  font-family:var(--sans);
+  text-transform:uppercase;
+  letter-spacing:.18em;
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--green);
+  display:inline-block;
+  margin-bottom:14px;
+}
+.eyebrow.accent{color:var(--blue);}
+
+/* ---------- Reveal Animations ---------- */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease, transform .8s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* ---------- Top Nav ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,241,228,.93);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:1180px;margin:0 auto;padding:14px 32px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+}
+.brandmark{font-family:var(--serif);font-weight:700;font-size:19px;}
+.brandmark span{color:var(--blue);}
+.nav-links{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;}
+.nav-links a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px;}
+.nav-links a:hover{color:var(--blue);border-color:var(--blue);}
+.print-btn{
+  background:var(--blue-deep);color:var(--white-warm);border:none;
+  padding:9px 18px;font-family:var(--sans);font-size:13.5px;font-weight:600;
+  cursor:pointer;border-radius:var(--radius);letter-spacing:.02em;
+}
+.print-btn:hover{background:var(--green-dark);}
+
+/* ---------- Hero ---------- */
+.hero{
+  padding:110px 0 70px;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 84% 18%, rgba(40,96,127,.13), transparent 46%),
+    radial-gradient(circle at 12% 78%, rgba(79,122,65,.13), transparent 50%),
+    radial-gradient(circle at 55% 100%, rgba(230,183,58,.12), transparent 40%);
+  pointer-events:none;
+}
+.hero-inner{position:relative;max-width:880px;}
+.hero h1{
+  font-size:clamp(38px,5.4vw,66px);
+  line-height:1.12;
+  margin-bottom:22px;
+}
+.hero h1 em{color:var(--blue);font-style:italic;}
+.hero-sub{font-size:19px;max-width:640px;color:var(--ink-soft);}
+.hero-meta{
+  margin-top:42px;display:flex;gap:38px;flex-wrap:wrap;
+}
+.hero-meta div{font-size:13px;color:var(--ink-soft);}
+.hero-meta strong{display:block;font-family:var(--serif);font-size:16px;color:var(--ink);margin-top:3px;}
+
+/* ---------- Section shell ---------- */
+section{padding:86px 0;border-bottom:1px solid var(--line);}
+section.tight{padding:60px 0;}
+.section-head{max-width:760px;margin-bottom:52px;}
+.section-head h2{font-size:clamp(28px,3.4vw,40px);}
+.section-head p{font-size:16.5px;}
+
+/* ---------- Goal Section ---------- */
+.goal-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:start;}
+.goal-list{list-style:none;margin:0;padding:0;}
+.goal-list li{
+  display:flex;gap:16px;padding:20px 0;border-top:1px solid var(--line);
+  font-size:16px;color:var(--ink-soft);
+}
+.goal-list li:last-child{border-bottom:1px solid var(--line);}
+.goal-list .num{font-family:var(--serif);font-style:italic;color:var(--blue);font-size:20px;flex-shrink:0;width:30px;}
+.quote-card{
+  background:var(--blue-deep);color:var(--white-warm);
+  padding:40px 36px;border-radius:var(--radius);position:relative;
+  box-shadow:var(--shadow);
+}
+.quote-card::before{content:"“";font-family:var(--serif);font-size:80px;color:rgba(255,255,255,.2);position:absolute;top:6px;right:22px;line-height:1;}
+.quote-card p{color:var(--white-warm);font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.6;margin:0;position:relative;}
+.quote-card .cite{margin-top:18px;font-family:var(--sans);font-style:normal;font-size:13px;color:rgba(255,255,255,.62);letter-spacing:.05em;text-transform:uppercase;}
+
+/* ---------- Comparison table ---------- */
+.compare-wrap{overflow-x:auto;box-shadow:var(--shadow);border-radius:var(--radius);}
+table.compare{
+  width:100%;border-collapse:collapse;background:var(--paper);min-width:760px;
+}
+table.compare th, table.compare td{
+  padding:18px 22px;text-align:right;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top;
+}
+table.compare thead th{
+  font-family:var(--serif);font-size:18px;background:var(--green-dark);color:var(--white-warm);
+  border-bottom:none;
+}
+table.compare tbody th{
+  font-weight:700;color:var(--ink);background:var(--cream);white-space:nowrap;font-size:14px;
+}
+table.compare td.pos{color:var(--green-dark);}
+table.compare td.neg{color:var(--terracotta);}
+table.compare tr.winner td, table.compare tr.winner th{background:var(--blue-mist);}
+.score-pill{
+  display:inline-block;font-family:var(--serif);font-weight:700;font-size:15px;
+  background:var(--ink);color:#fff;padding:4px 12px;border-radius:20px;
+}
+.score-pill.hi{background:var(--blue);}
+.score-pill.mid{background:var(--green);}
+
+/* ---------- Reference Cards ---------- */
+.ref-card{
+  display:grid;grid-template-columns:.85fr 1.15fr;gap:0;
+  background:var(--paper);box-shadow:var(--shadow);border-radius:var(--radius);overflow:hidden;margin-bottom:44px;
+}
+.ref-media{
+  position:relative;min-height:340px;
+  background:linear-gradient(150deg,var(--blue-mist),var(--green-mist) 55%,var(--yellow-mist));
+  display:flex;align-items:center;justify-content:center;
+}
+.ref-placeholder{text-align:center;padding:30px;color:var(--ink-soft);}
+.ref-placeholder .pin-icon{
+  width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;
+  display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:20px;font-family:var(--serif);
+}
+.ref-placeholder a{display:block;margin-top:10px;font-size:13px;word-break:break-all;}
+.ref-body{padding:38px 40px;}
+.ref-body h3{font-size:26px;margin-bottom:6px;}
+.ref-body .ref-link{font-size:13px;color:var(--blue);text-decoration:none;display:inline-block;margin-bottom:18px;}
+.ref-body .ref-link:hover{text-decoration:underline;}
+.ref-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+.ref-tag{
+  background:var(--green-mist);border:1px solid #cbd9bd;padding:4px 12px;border-radius:20px;
+  font-size:12.5px;color:var(--green-dark);
+}
+.ref-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;margin-top:16px;}
+.ref-fields .field{border-top:1px solid var(--line);padding-top:10px;}
+.ref-fields .field.full{grid-column:1/-1;}
+.ref-fields .field h5{
+  font-family:var(--sans);font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;
+  color:var(--blue);margin:0 0 6px;font-weight:700;
+}
+.ref-fields .field p{font-size:14.5px;margin:0;color:var(--ink);}
+.ref-fields .field ul{margin:0;padding-inline-start:18px;font-size:14.5px;color:var(--ink);}
+.ref-score-row{display:flex;align-items:center;gap:14px;margin-top:26px;padding-top:22px;border-top:2px solid var(--ink);flex-wrap:wrap;}
+.ref-score-row .label{font-size:13px;color:var(--ink-soft);}
+.difficulty-dots{display:inline-flex;gap:4px;vertical-align:middle;}
+.difficulty-dots span{width:8px;height:8px;border-radius:50%;background:var(--line);display:inline-block;}
+.difficulty-dots span.on{background:var(--blue);}
+@media (max-width:860px){
+  .ref-card{grid-template-columns:1fr;}
+  .ref-media{min-height:240px;}
+}
+
+/* ---------- Empty reference slot ---------- */
+.ref-card.ref-empty{
+  background:transparent;
+  box-shadow:none;
+  border:1.5px dashed var(--line);
+}
+.ref-card.ref-empty .ref-media{
+  background:repeating-linear-gradient(135deg,var(--white-warm),var(--white-warm) 14px,#f1eee1 14px,#f1eee1 28px);
+  border-inline-end:1.5px dashed var(--line);
+}
+.ref-card.ref-empty .ref-placeholder{color:#9a9484;}
+.ref-card.ref-empty .ref-placeholder strong{color:var(--ink-soft);}
+.ref-card.ref-empty .pin-icon.empty{
+  background:transparent;border:2px dashed var(--blue-light);color:var(--blue-light);
+  font-size:24px;font-family:var(--sans);font-weight:300;
+}
+.ref-card.ref-empty h3{color:var(--ink-soft);}
+.ref-card.ref-empty .ref-fields .field h5{color:#9a9484;}
+.ref-card.ref-empty .ph-line{color:var(--line);font-size:18px;margin:0;letter-spacing:.1em;}
+.ref-card.ref-empty .ref-score-row{border-top-color:var(--line);}
+
+.key-note{
+  background:var(--yellow-mist);border-inline-start:3px solid var(--yellow-deep);
+  padding:16px 20px;border-radius:var(--radius);
+  font-size:14.5px;color:var(--ink);margin-top:20px;
+}
+
+/* ---------- Final concept banner ---------- */
+.final-banner{
+  background:linear-gradient(120deg,var(--green-dark) 0%,#26483f 45%,var(--blue-deep) 100%);
+  color:var(--white-warm);padding:76px 0;border-bottom:1px solid var(--line);
+}
+.final-banner .wrap{text-align:center;}
+.final-banner .eyebrow{color:var(--yellow);}
+.final-banner h2{font-size:clamp(30px,4.5vw,52px);color:#fff;max-width:820px;margin:0 auto 20px;}
+.final-banner p.desc{color:rgba(255,255,255,.8);max-width:680px;margin:0 auto 30px;font-size:17px;}
+.formula{
+  display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;
+  margin-top:26px;
+}
+.formula .plus{color:var(--yellow);font-weight:700;font-size:20px;}
+.formula span.chip{
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.24);
+  padding:10px 18px;border-radius:30px;font-size:15px;color:#fff;
+}
+
+/* ---------- Design details grid ---------- */
+.detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.detail-card{
+  background:var(--paper);border:1px solid var(--line);padding:30px 26px;border-radius:var(--radius);
+  transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.detail-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--blue-light);}
+.detail-card h4{font-size:19px;color:var(--blue-deep);margin-bottom:14px;}
+.detail-card ul{margin:0;padding-inline-start:18px;font-size:14.5px;color:var(--ink-soft);}
+.detail-card li{margin-bottom:6px;}
+.detail-note{
+  margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);
+  font-size:13px;color:var(--terracotta);
+}
+
+/* ---------- Timeline ---------- */
+.timeline{position:relative;margin-top:30px;}
+.timeline::before{
+  content:"";position:absolute;top:0;bottom:0;right:29px;width:2px;
+  background:linear-gradient(var(--green),var(--yellow),var(--blue));
+}
+.chapter{position:relative;padding-right:76px;margin-bottom:46px;}
+.chapter:last-child{margin-bottom:0;}
+.chapter-num{
+  position:absolute;right:0;top:0;width:60px;height:60px;border-radius:50%;
+  background:var(--paper);border:2px solid var(--blue);color:var(--blue);
+  display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:20px;
+}
+.chapter h4{font-size:22px;margin-bottom:4px;}
+.chapter .chapter-en{font-size:12.5px;color:var(--green);text-transform:uppercase;letter-spacing:.12em;margin-bottom:14px;display:block;}
+.chapter ul{margin:0;padding-inline-start:18px;color:var(--ink-soft);font-size:15px;columns:2;column-gap:30px;}
+.chapter li{margin-bottom:6px;break-inside:avoid;}
+@media (max-width:700px){.chapter ul{columns:1;}}
+
+/* ---------- Shot list ---------- */
+.shot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:10px;}
+.shot-chip{
+  background:var(--paper);border:1px solid var(--line);padding:14px 16px;border-radius:var(--radius);
+  font-size:14px;color:var(--ink);display:flex;align-items:center;gap:10px;
+  transition:border-color .25s ease, transform .25s ease;
+}
+.shot-chip:hover{border-color:var(--yellow-deep);transform:translateY(-2px);}
+.shot-chip::before{content:"◆";color:var(--yellow-deep);font-size:10px;flex-shrink:0;}
+
+/* ---------- Moodboard grid ---------- */
+.mood-category{margin-bottom:36px;}
+.mood-category h4{font-size:16px;color:var(--blue-deep);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.mood-category h4::after{content:"";flex:1;height:1px;background:var(--line);}
+.mood-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;}
+.mood-tile{
+  aspect-ratio:1;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;
+  font-size:12.5px;color:rgba(255,255,255,.95);text-align:center;padding:8px;font-weight:600;
+  transition:transform .3s ease;
+}
+.mood-tile:hover{transform:scale(1.04);}
+
+/* ---------- Deliverables ---------- */
+.deliv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;}
+.deliv-item{
+  background:var(--paper);border:1px solid var(--line);padding:22px 20px;border-radius:var(--radius);
+  text-align:center;transition:border-color .25s ease, transform .25s ease;
+}
+.deliv-item:hover{border-color:var(--green-light);transform:translateY(-3px);}
+.deliv-item .ico{font-size:26px;margin-bottom:10px;}
+.deliv-item h5{font-size:14.5px;margin:0;color:var(--ink);font-family:var(--sans);font-weight:600;}
+
+/* ---------- Score bars ---------- */
+.score-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 50px;}
+.score-item .top{display:flex;justify-content:space-between;font-size:14.5px;margin-bottom:8px;}
+.score-item .top strong{font-family:var(--serif);color:var(--ink);}
+.score-item .top .val{font-family:var(--serif);color:var(--blue);font-weight:700;}
+.bar-track{height:8px;background:var(--line);border-radius:6px;overflow:hidden;}
+.bar-fill{
+  height:100%;border-radius:6px;width:0;
+  background:linear-gradient(90deg,var(--green),var(--yellow) 55%,var(--blue));
+  transition:width 1.4s cubic-bezier(.2,.8,.2,1);
+}
+
+@media print{
+  .topbar,.print-btn{display:none !important;}
+  body{background:#fff;}
+  section{break-inside:avoid;border-bottom:none;padding:24px 0;}
+  .ref-card{box-shadow:none;border:1px solid #ccc;}
+}
+@media (max-width:900px){
+  .goal-grid{grid-template-columns:1fr;}
+  .detail-grid{grid-template-columns:1fr 1fr;}
+  .score-grid{grid-template-columns:1fr;}
+}
+@media (max-width:640px){
+  .wrap{padding:0 18px;}
+  .detail-grid{grid-template-columns:1fr;}
+  .nav-links{display:none;}
+  .ref-body{padding:28px 24px;}
+  .ref-fields{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ TOP NAV ============ -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brandmark">Event Studio <span>Concept</span></div>
+    <div class="nav-links">
+      <a href="#goal">هدف پروژه</a>
+      <a href="#compare">مقایسه گزینه‌ها</a>
+      <a href="#references">رفرنس‌ها</a>
+      <a href="#concept">کانسپت نهایی</a>
+      <a href="#hero-film">Hero Film</a>
+      <a href="#moodboard">Moodboard</a>
+      <a href="#showcase">امتیازها</a>
+    </div>
+    <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" style="border-bottom:none;">
+  <div class="wrap hero-inner reveal">
+    <div class="eyebrow accent">Creative Treatment — Concept Presentation</div>
+    <h1>A Tuscan <em>Birthday</em> Table</h1>
+    <p class="hero-sub">یک جشن تولد خصوصی در باغ که طراحی کنترل‌شده و لوکس را با تعامل طبیعی، بازیگوشی و صمیمیت ترکیب می‌کند — و در همان حال، قوی‌ترین Case Study ممکن برای استودیوی ما را می‌سازد.</p>
+    <div class="hero-meta">
+      <div>کانسپت پیشنهادی<strong>Private Birthday Lunch / Garden Party</strong></div>
+      <div>Hero Film Potential<strong>9.5 / 10</strong></div>
+      <div>وضعیت<strong>در انتظار تصمیم تیم</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GOAL ============ -->
+<section id="goal">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Why This Project</div>
+      <h2>هدف فقط اجرای یک ایونت نیست</h2>
+      <p>هدف خلق یک Case Study قوی برای استودیو است — پروژه‌ای که توانایی طراحی و اجرای تیم را نشان دهد و برای سال‌ها در پورتفولیوی ما بماند.</p>
+    </div>
+    <div class="goal-grid">
+      <ul class="goal-list reveal">
+        <li><span class="num">۰۱</span><span>توانایی طراحی و اجرای تیم را نشان دهد.</span></li>
+        <li><span class="num">۰۲</span><span>یک Hero Film سینمایی و قابل‌ارائه تولید کند.</span></li>
+        <li><span class="num">۰۳</span><span>برای وب‌سایت، شبکه‌های اجتماعی و ارائه به کلاینت‌های آینده قابل‌استفاده باشد.</span></li>
+        <li><span class="num">۰۴</span><span>باعث شود کلاینت‌های بعدی بگویند: «همین نوع پروژه را برای ما هم اجرا کنید.»</span></li>
+      </ul>
+      <div class="quote-card reveal">
+        <p>همین نوع پروژه را برای ما هم اجرا کنید.</p>
+        <div class="cite">هدف نهایی از واکنش کلاینت‌های آینده</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPARISON ============ -->
+<section id="compare">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow accent">Direction Comparison</div>
+      <h2>مقایسه گزینه‌ها</h2>
+      <p>سه مسیر خلاقه برای این پروژه بررسی شد. هرکدام نقاط قوت و ضعف مشخصی در تبدیل‌شدن به یک Hero Film سینمایی دارند.</p>
+    </div>
+    <div class="compare-wrap reveal">
+      <table class="compare">
+        <thead>
+          <tr><th>گزینه</th><th>نقاط قوت</th><th>نقاط ضعف</th><th>Hero Film Score</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Pop-up Event</th>
+            <td class="pos">انرژی و شلوغی واقعی؛ تعامل زیاد مردم؛ محتوای مستند و اجتماعی</td>
+            <td class="neg">کنترل کم روی صحنه؛ رفت‌وآمد غیرقابل‌پیش‌بینی؛ امکان محدود طراحی قاب‌ها؛ خروجی بیشتر Documentary است تا Cinematic</td>
+            <td><span class="score-pill">6/10</span></td>
+          </tr>
+          <tr>
+            <th>Picnic Party</th>
+            <td class="pos">نور طبیعی؛ پارچه، باد، چمن، غذا و حرکت؛ فضای صمیمی و سبک؛ امکان ترکیب کمپین و ایونت</td>
+            <td class="neg">وابستگی به آب‌وهوا؛ کنترل کمتر روی نور و محیط؛ احتمال بیش‌ازحد casual شدن خروجی</td>
+            <td><span class="score-pill mid">9/10</span></td>
+          </tr>
+          <tr class="winner">
+            <th>Private Birthday Lunch</th>
+            <td class="pos">امکان طراحی و کارگردانی کامل؛ کنترل نور، میز، کیک، لباس و ورود مهمان‌ها؛ امکان ساخت روایت مشخص؛ مناسب برای Hero Film، عکس، Reel و BTS؛ بالاترین قابلیت تبدیل‌شدن به Case Study استودیو</td>
+            <td class="neg">—</td>
+            <td><span class="score-pill hi">9.5/10</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="reveal" style="margin-top:20px;font-family:var(--serif);font-style:italic;font-size:17px;color:var(--ink);">این گزینه باید به‌عنوان پیشنهاد نهایی برجسته شود.</p>
+  </div>
+</section>
+
+<!-- ============ REFERENCES ============ -->
+<section id="references">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow accent">Pinterest References</div>
+      <h2>رفرنس‌های بصری</h2>
+      <p>سه رفرنس اصلی، جهت بصری و حال‌وهوای این کانسپت را شکل می‌دهند. برای هر رفرنس، Mood، Styling، Props، Key Shots، Production Difficulty و Hero Film Score مشخص شده است.</p>
+    </div>
+
+    <!-- Reference 01 -->
+    <article class="ref-card reveal">
+      <div class="ref-media">
+        <div class="ref-placeholder">
+          <div class="pin-icon">P</div>
+          <strong>Martini Italian Party</strong>
+          <p style="margin:8px 0 0;font-size:13px;">تصویر این برد از طریق لینک عمومی Pinterest قابل‌استخراج خودکار نیست. برای نمایش تصویر، فایل تصویری را جایگزین این بخش کنید.</p>
+          <a href="https://pin.it/17t0KzZps" target="_blank" rel="noopener">pin.it/17t0KzZps ↗</a>
+        </div>
+      </div>
+      <div class="ref-body">
+        <h3>Reference 01 — Martini Italian Party</h3>
+        <a class="ref-link" href="https://pin.it/17t0KzZps" target="_blank" rel="noopener">مشاهده در Pinterest ↗</a>
+        <div class="ref-tags">
+          <span class="ref-tag">Tuscan</span><span class="ref-tag">Italian Summer</span><span class="ref-tag">Aperitivo</span><span class="ref-tag">Table Game</span><span class="ref-tag">Editorial</span>
+        </div>
+        <div class="ref-fields">
+          <div class="field"><h5>Mood</h5><p>مهمانی تابستانی ایتالیایی؛ صمیمی، گرم، بازیگوش و نوستالژیک؛ نور مستقیم خورشید و سایه‌های مشخص؛ آدم‌ها دور میز، بازی با ورق و نوشیدن Aperitivo.</p></div>
+          <div class="field"><h5>Styling &amp; Props</h5><ul>
+            <li>رومیزی گلدوزی‌شده</li>
+            <li>گیلاس‌های پایه‌دار</li>
+            <li>پارچ و ظروف سرامیکی</li>
+            <li>لیمو و گل</li>
+          </ul></div>
+          <div class="field full"><h5>Key Shots</h5><p>پخش‌کردن ورق؛ ریختن نوشیدنی؛ برخورد لیوان‌ها؛ دست‌بردن به غذا؛ خنده‌های طبیعی؛ کلوزآپ دست‌ها و اکسسوری‌ها؛ حرکت رومیزی و لباس‌ها در باد.</p></div>
+          <div class="field full"><h5>پالت رنگی رفرنس</h5><p>سفید گرم، زرد لیمویی، سبز چمن، آبی سرامیکی، و لهجه‌های گرم نارنجی و سفالی.</p></div>
+        </div>
+        <div class="key-note">نکته کلیدی: قدرت این رفرنس از دکور زیاد نمی‌آید؛ از طراحی تعامل واقعی میان آدم‌ها می‌آید.</div>
+        <div class="ref-score-row">
+          <span class="label">Production Difficulty</span>
+          <span class="difficulty-dots"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></span>
+          <span class="label" style="margin-right:auto;">Hero Film Score</span>
+          <span class="score-pill mid">8.5/10</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Reference 02 -->
+    <article class="ref-card reveal">
+      <div class="ref-media">
+        <div class="ref-placeholder">
+          <div class="pin-icon">P</div>
+          <strong>Tuscan White Garden Lunch</strong>
+          <p style="margin:8px 0 0;font-size:13px;">تصویر این برد از طریق لینک عمومی Pinterest قابل‌استخراج خودکار نیست. برای نمایش تصویر، فایل تصویری را جایگزین این بخش کنید.</p>
+          <a href="https://pin.it/5JPuWdImY" target="_blank" rel="noopener">pin.it/5JPuWdImY ↗</a>
+        </div>
+      </div>
+      <div class="ref-body">
+        <h3>Reference 02 — Tuscan White Garden Lunch</h3>
+        <a class="ref-link" href="https://pin.it/5JPuWdImY" target="_blank" rel="noopener">مشاهده در Pinterest ↗</a>
+        <div class="ref-tags">
+          <span class="ref-tag">Tuscan</span><span class="ref-tag">White Styling</span><span class="ref-tag">Garden Lunch</span><span class="ref-tag">Natural Light</span><span class="ref-tag">Cinematic</span>
+        </div>
+        <div class="ref-fields">
+          <div class="field"><h5>Mood</h5><p>Tuscan Summer؛ زنانه، آرام، طبیعی و لوکس؛ نزدیک به کمپین فشن و لایف‌استایل؛ ناهار گروهی زیر درخت و پرگولای سبز.</p></div>
+          <div class="field"><h5>Styling &amp; Props</h5><ul>
+            <li>لباس‌های تمام‌سفید با سیلوئت‌های متفاوت</li>
+            <li>رومیزی سفید، سبد حصیری</li>
+            <li>گیلاس‌های شراب، پارچ‌های شیشه‌ای</li>
+            <li>ظروف بزرگ سرو غذا، روغن زیتون</li>
+          </ul></div>
+          <div class="field full"><h5>شات قهرمان</h5><p>چند مهمان که لیوان‌ها را در ارتفاع‌های متفاوت، میان برگ‌ها، برای Cheers بالا می‌برند.</p></div>
+          <div class="field full"><h5>Key Shots</h5><p>Cheers گروهی؛ سرو و عبور غذا؛ ورود مهمان‌ها به باغ؛ حرکت لباس‌ها؛ گفتگو و خنده؛ نمای باز میز زیر درختان؛ کلوزآپ غذا، شیشه، پارچه و دست‌ها؛ پرتره‌های طبیعی مهمان‌ها.</p></div>
+          <div class="field full"><h5>نور</h5><p>نور طبیعی روشن زیر سایه برگ‌ها، با کنترل دقیق highlights و رنگ پوست.</p></div>
+        </div>
+        <div class="key-note">نکته کلیدی: این رفرنس برای نمایش توانایی طراحی استودیو بسیار قدرتمند است، اما باید نشانه‌های ظریف تولد به آن اضافه شود تا صرفاً شبیه کمپین لباس نباشد.</div>
+        <div class="ref-score-row">
+          <span class="label">Production Difficulty</span>
+          <span class="difficulty-dots"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span></span>
+          <span class="label" style="margin-right:auto;">Hero Film Score</span>
+          <span class="score-pill hi">9/10</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Reference 03 — جای خالی، در انتظار رفرنس جدید -->
+    <article class="ref-card ref-empty reveal">
+      <div class="ref-media">
+        <div class="ref-placeholder">
+          <div class="pin-icon empty">+</div>
+          <strong>جای خالی رفرنس</strong>
+          <p style="margin:8px 0 0;font-size:13px;">تصویر یا برد رفرنس بعدی اینجا قرار می‌گیرد.</p>
+        </div>
+      </div>
+      <div class="ref-body">
+        <h3>Reference 03 <span style="font-size:13px;color:var(--ink-soft);font-weight:400;">— در انتظار افزودن</span></h3>
+        <p style="font-size:14.5px;margin-bottom:22px;">این جایگاه برای رفرنس بعدی رزرو شده است. پس از مشخص‌شدن لینک درست، عنوان، لینک Pinterest، تصویر و تحلیل خلاقه آن در همین قالب تکمیل می‌شود.</p>
+        <div class="ref-fields">
+          <div class="field"><h5>Mood</h5><p class="ph-line">—</p></div>
+          <div class="field"><h5>Styling &amp; Props</h5><p class="ph-line">—</p></div>
+          <div class="field full"><h5>Key Shots</h5><p class="ph-line">—</p></div>
+          <div class="field full"><h5>پالت رنگی رفرنس</h5><p class="ph-line">—</p></div>
+        </div>
+        <div class="ref-score-row">
+          <span class="label">Production Difficulty</span>
+          <span class="difficulty-dots"><span></span><span></span><span></span><span></span><span></span></span>
+          <span class="label" style="margin-right:auto;">Hero Film Score</span>
+          <span class="score-pill" style="background:var(--line);color:var(--ink-soft);">—</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ FINAL CONCEPT BANNER ============ -->
+<section id="concept" class="final-banner">
+  <div class="wrap reveal">
+    <div class="eyebrow">Final Concept</div>
+    <h2>A Tuscan Birthday Table</h2>
+    <p class="desc">یک جشن تولد خصوصی در باغ که طراحی کنترل‌شده و لوکس Reference 02 را با تعامل طبیعی، بازیگوشی و صمیمیت Reference 01 ترکیب می‌کند.</p>
+    <div class="formula">
+      <span class="chip">Visual direction of Tuscan White Garden Lunch</span>
+      <span class="plus">+</span>
+      <span class="chip">Natural interactions of Martini Italian Party</span>
+      <span class="plus">+</span>
+      <span class="chip">Subtle birthday storytelling</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EVENT DESIGN DETAILS ============ -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Creative Direction</div>
+      <h2>جزئیات طراحی ایونت</h2>
+    </div>
+    <div class="detail-grid reveal">
+      <div class="detail-card">
+        <h4>Location</h4>
+        <ul>
+          <li>باغ خصوصی یا حیاط سرسبز</li>
+          <li>درختان بالغ یا پرگولای طبیعی</li>
+          <li>فضای کافی برای میز بلند</li>
+          <li>امکان فیلم‌برداری در نور روز و Golden Hour</li>
+        </ul>
+      </div>
+      <div class="detail-card">
+        <h4>Styling</h4>
+        <ul>
+          <li>لباس‌های سفید، شیری و خنثی</li>
+          <li>پارچه‌های لینن و فرم‌های روان</li>
+          <li>اکسسوری‌های ساده و ظریف</li>
+          <li>هماهنگی کلی بدون یکسان‌شدن کامل لباس‌ها</li>
+        </ul>
+      </div>
+      <div class="detail-card">
+        <h4>Table Design</h4>
+        <ul>
+          <li>رومیزی سفید یا گلدوزی‌شده</li>
+          <li>ظروف وینتیج و سرامیکی</li>
+          <li>شیشه‌های شفاف و رنگی</li>
+          <li>سبدهای حصیری</li>
+          <li>لیمو، سبزیجات، نان و غذاهای اشتراکی</li>
+          <li>گل‌آرایی محدود با رنگ زرد یا سفید</li>
+          <li>کارت نام دست‌نویس برای مهمان‌ها</li>
+        </ul>
+      </div>
+      <div class="detail-card" style="grid-column:1/-1;">
+        <h4>Birthday Elements</h4>
+        <p style="font-size:14.5px;color:var(--ink-soft);margin-bottom:12px;">نشانه‌های تولد باید ظریف و خوش‌سلیقه باشند:</p>
+        <ul style="columns:2;">
+          <li>کیک مینیمال</li>
+          <li>شمع</li>
+          <li>کارت یا یادداشت شخصی</li>
+          <li>هدیه‌های کوچک</li>
+          <li>لحظه ورود یا سورپرایز صاحب تولد</li>
+          <li>یک Toast اختصاصی</li>
+        </ul>
+        <div class="detail-note">از بادکنک‌ها، بنرهای کلیشه‌ای و دکورهای مستقیم تولد استفاده نشود، مگر اینکه با کانسپت هماهنگ و بسیار کنترل‌شده باشند.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HERO FILM STRUCTURE ============ -->
+<section id="hero-film">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow accent">Hero Film</div>
+      <h2>ساختار Hero Film</h2>
+      <p>فیلم در چهار فصل روایت می‌شود؛ از آماده‌سازی آرام صبحگاهی تا نور طلایی پایان روز.</p>
+    </div>
+    <div class="timeline reveal">
+      <div class="chapter">
+        <div class="chapter-num">۰۱</div>
+        <h4>Preparation</h4>
+        <span class="chapter-en">Chapter 01</span>
+        <ul>
+          <li>آماده‌کردن میز</li>
+          <li>چیدن گل‌ها و ظروف</li>
+          <li>ریختن نوشیدنی</li>
+          <li>جزئیات پارچه، غذا و نور</li>
+          <li>ورود تدریجی مهمان‌ها</li>
+        </ul>
+      </div>
+      <div class="chapter">
+        <div class="chapter-num">۰۲</div>
+        <h4>Gathering</h4>
+        <span class="chapter-en">Chapter 02</span>
+        <ul>
+          <li>سلام‌کردن و در آغوش گرفتن</li>
+          <li>نشستن دور میز</li>
+          <li>سرو غذا</li>
+          <li>بازی با ورق</li>
+          <li>گفتگو و خنده</li>
+          <li>پرتره‌های کوتاه و طبیعی</li>
+        </ul>
+      </div>
+      <div class="chapter">
+        <div class="chapter-num">۰۳</div>
+        <h4>Celebration</h4>
+        <span class="chapter-en">Chapter 03</span>
+        <ul>
+          <li>ورود کیک</li>
+          <li>روشن‌کردن شمع</li>
+          <li>Toast و Cheers گروهی</li>
+          <li>لحظه صاحب تولد</li>
+          <li>حرکت دوربین میان مهمان‌ها</li>
+        </ul>
+      </div>
+      <div class="chapter">
+        <div class="chapter-num">۰۴</div>
+        <h4>Golden Ending</h4>
+        <span class="chapter-en">Chapter 04</span>
+        <ul>
+          <li>میز پس از صرف غذا</li>
+          <li>نور Golden Hour</li>
+          <li>قدم‌زدن مهمان‌ها در باغ</li>
+          <li>جزئیات آرام و احساسی</li>
+          <li>پایان با یک نمای باز یا پرتره صاحب تولد</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top:56px;" class="reveal">
+      <h3 style="font-size:22px;margin-bottom:18px;">شات‌های ضروری</h3>
+      <div class="shot-grid">
+        <div class="shot-chip">Establishing Shot از باغ و میز</div>
+        <div class="shot-chip">نمای بالای میز</div>
+        <div class="shot-chip">کلوزآپ غذا و نوشیدنی</div>
+        <div class="shot-chip">دست‌ها هنگام ورق‌بازی</div>
+        <div class="shot-chip">ریختن نوشیدنی داخل گیلاس</div>
+        <div class="shot-chip">برخورد لیوان‌ها</div>
+        <div class="shot-chip">حرکت لباس‌ها و پارچه در باد</div>
+        <div class="shot-chip">پرتره‌های candid</div>
+        <div class="shot-chip">ورود کیک</div>
+        <div class="shot-chip">خاموش‌کردن شمع</div>
+        <div class="shot-chip">نمای گروهی</div>
+        <div class="shot-chip">پلان Golden Hour</div>
+        <div class="shot-chip">جزئیات BTS تیم استودیو</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DELIVERABLES ============ -->
+<section class="tight">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Deliverables</div>
+      <h2>خروجی‌های پروژه</h2>
+    </div>
+    <div class="deliv-grid reveal">
+      <div class="deliv-item"><div class="ico">🎬</div><h5>Hero Film سینمایی</h5></div>
+      <div class="deliv-item"><div class="ico">⏱</div><h5>نسخه کوتاه ۳۰ تا ۴۵ ثانیه‌ای</h5></div>
+      <div class="deliv-item"><div class="ico">📱</div><h5>چند Reel عمودی</h5></div>
+      <div class="deliv-item"><div class="ico">📷</div><h5>مجموعه عکس‌های Editorial</h5></div>
+      <div class="deliv-item"><div class="ico">🍋</div><h5>عکس‌های جزئیات طراحی</h5></div>
+      <div class="deliv-item"><div class="ico">🎞</div><h5>BTS</h5></div>
+      <div class="deliv-item"><div class="ico">🌐</div><h5>Case Study برای وب‌سایت</h5></div>
+      <div class="deliv-item"><div class="ico">🔁</div><h5>محتوای Before/After</h5></div>
+      <div class="deliv-item"><div class="ico">🖼</div><h5>Key Visual یا Poster پروژه</h5></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MOODBOARD GRID ============ -->
+<section id="moodboard">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow accent">Visual Moodboard</div>
+      <h2>Moodboard Grid</h2>
+      <p>راهنمای بصری برای رنگ، لباس، غذا، میز، نور و تعامل مهمان‌ها. جهت رنگی پروژه حول سه محور اصلی می‌چرخد: آبی سرامیکی مدیترانه‌ای، زرد لیمویی و سبز باغ — روی بستری از سفید گرم.</p>
+    </div>
+    <div class="reveal">
+      <div class="mood-category">
+        <h4>پالت رنگی اصلی</h4>
+        <div class="mood-grid">
+          <div class="mood-tile" style="background:#fbf9f0;color:#1e2620;">سفید گرم</div>
+          <div class="mood-tile" style="background:#28607f;">آبی سرامیکی</div>
+          <div class="mood-tile" style="background:#4f8fae;">آبی روشن</div>
+          <div class="mood-tile" style="background:#e6b73a;color:#1e2620;">زرد لیمویی</div>
+          <div class="mood-tile" style="background:#4f7a41;">سبز باغ</div>
+          <div class="mood-tile" style="background:#7ba05f;">سبز زیتونی روشن</div>
+          <div class="mood-tile" style="background:#b5613f;">سفالی (لهجه)</div>
+        </div>
+      </div>
+      <div class="mood-category">
+        <h4>لباس و استایل</h4>
+        <div class="mood-grid">
+          <div class="mood-tile" style="background:#f1ede0;color:#1e2620;">لینن سفید</div>
+          <div class="mood-tile" style="background:#dbe6ea;color:#1e2620;">آبی پودری</div>
+          <div class="mood-tile" style="background:#cfd8bd;color:#1e2620;">سبز روشن</div>
+          <div class="mood-tile" style="background:#c9bfa3;color:#1e2620;">رنگ‌های خنثی</div>
+        </div>
+      </div>
+      <div class="mood-category">
+        <h4>غذا و نوشیدنی</h4>
+        <div class="mood-grid">
+          <div class="mood-tile" style="background:#e6b73a;color:#1e2620;">لیمو</div>
+          <div class="mood-tile" style="background:#6f8f3c;">روغن زیتون</div>
+          <div class="mood-tile" style="background:#a8bf5c;color:#1e2620;">سبزیجات تازه</div>
+          <div class="mood-tile" style="background:#c9a24a;color:#1e2620;">نان و غذای اشتراکی</div>
+        </div>
+      </div>
+      <div class="mood-category">
+        <h4>چیدمان میز</h4>
+        <div class="mood-grid">
+          <div class="mood-tile" style="background:#fffdf6;color:#1e2620;">رومیزی سفید</div>
+          <div class="mood-tile" style="background:#3d7a96;">سرامیک آبی</div>
+          <div class="mood-tile" style="background:#cfe0e6;color:#1e2620;">گیلاس شفاف</div>
+          <div class="mood-tile" style="background:#ddc99a;color:#1e2620;">سبد حصیری</div>
+        </div>
+      </div>
+      <div class="mood-category">
+        <h4>نور</h4>
+        <div class="mood-grid">
+          <div class="mood-tile" style="background:#f4dc94;color:#1e2620;">نور طبیعی روز</div>
+          <div class="mood-tile" style="background:#e0a63a;">Golden Hour</div>
+          <div class="mood-tile" style="background:#4f7a41;">سایه برگ درختان</div>
+          <div class="mood-tile" style="background:#164559;">سایه‌های خنک</div>
+        </div>
+      </div>
+      <div class="mood-category">
+        <h4>تعامل مهمان‌ها</h4>
+        <div class="mood-grid">
+          <div class="mood-tile" style="background:#28607f;">Cheers گروهی</div>
+          <div class="mood-tile" style="background:#c8991d;color:#1e2620;">ورق‌بازی</div>
+          <div class="mood-tile" style="background:#4f7a41;">گفتگو و خنده</div>
+          <div class="mood-tile" style="background:#33502c;">در آغوش گرفتن</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STUDIO SHOWCASE POTENTIAL ============ -->
+<section id="showcase" style="border-bottom:none;padding-bottom:100px;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Studio Showcase Potential</div>
+      <h2>پتانسیل نمایش استودیو</h2>
+    </div>
+    <div class="score-grid reveal" id="scoreGrid">
+      <div class="score-item">
+        <div class="top"><strong>Hero Film Potential</strong><span class="val">9.5/10</span></div>
+        <div class="bar-track"><div class="bar-fill" data-w="95"></div></div>
+      </div>
+      <div class="score-item">
+        <div class="top"><strong>Photography Potential</strong><span class="val">9/10</span></div>
+        <div class="bar-track"><div class="bar-fill" data-w="90"></div></div>
+      </div>
+      <div class="score-item">
+        <div class="top"><strong>Social Content Potential</strong><span class="val">9/10</span></div>
+        <div class="bar-track"><div class="bar-fill" data-w="90"></div></div>
+      </div>
+      <div class="score-item">
+        <div class="top"><strong>BTS Potential</strong><span class="val">8.5/10</span></div>
+        <div class="bar-track"><div class="bar-fill" data-w="85"></div></div>
+      </div>
+      <div class="score-item">
+        <div class="top"><strong>Website Case Study Potential</strong><span class="val">9.5/10</span></div>
+        <div class="bar-track"><div class="bar-fill" data-w="95"></div></div>
+      </div>
+      <div class="score-item">
+        <div class="top"><strong>Client Attraction Potential</strong><span class="val">9.5/10</span></div>
+        <div class="bar-track"><div class="bar-fill" data-w="95"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+/* ---------- Scroll reveal + score bar animation ---------- */
+document.addEventListener('DOMContentLoaded', function(){
+  var els = document.querySelectorAll('.reveal');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        if(e.target.id === 'scoreGrid'){
+          e.target.querySelectorAll('.bar-fill').forEach(function(b){
+            b.style.width = b.dataset.w + '%';
+          });
+        }
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.15});
+  els.forEach(function(el){ io.observe(el); });
+});
+</script>
+
+</body>
+</html>
